@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense &amp; Budget Visualizer</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Dark/Light Mode Toggle -->
+  <div class="theme-toggle-bar">
+    <button id="theme-toggle" class="btn-theme-toggle" aria-label="Switch to dark mode" title="Toggle dark/light mode">
+      <span class="theme-icon" aria-hidden="true">🌙</span>
+      <span class="theme-label">Dark Mode</span>
+    </button>
+  </div>
+
+  <!-- Error / Warning Banner (hidden by default) -->
+  <div id="banner" class="banner hidden" role="alert" aria-live="polite"></div>
+
+  <main class="app-container">
+
+    <!-- Balance Display Section -->
+    <section id="balance-section" class="balance-section" aria-label="Total Balance">
+      <h1 class="balance-label">Total Balance</h1>
+      <p id="balance-display" class="balance-amount">$0.00</p>
+    </section>
+
+    <!-- Input Form -->
+    <section class="form-section" aria-label="Add Transaction">
+      <h2>Add Expense</h2>
+      <form id="Input_Form" class="input-form" novalidate>
+
+        <div class="form-field">
+          <label for="field-name">Item Name</label>
+          <input
+            type="text"
+            id="field-name"
+            name="name"
+            maxlength="100"
+            placeholder="e.g. Lunch"
+            autocomplete="off"
+          />
+          <span class="field-error" id="error-name" aria-live="polite"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="field-amount">Amount ($)</label>
+          <input
+            type="number"
+            id="field-amount"
+            name="amount"
+            min="0.01"
+            max="999999999.99"
+            step="0.01"
+            placeholder="0.00"
+          />
+          <span class="field-error" id="error-amount" aria-live="polite"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="field-category">Category</label>
+          <select id="field-category" name="category">
+            <!-- populated dynamically by CategoryManager -->
+          </select>
+          <span class="field-error" id="error-category" aria-live="polite"></span>
+          <!-- Add custom category inline -->
+          <div class="add-category-row">
+            <input
+              type="text"
+              id="new-category-input"
+              class="new-category-input"
+              maxlength="30"
+              placeholder="New category name…"
+              autocomplete="off"
+              aria-label="New category name"
+            />
+            <button type="button" id="btn-add-category" class="btn-add-category" aria-label="Add category">
+              + Add
+            </button>
+          </div>
+          <span class="field-error" id="error-new-category" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" class="btn-submit">Add Transaction</button>
+
+      </form>
+    </section>
+
+    <!-- Transaction List Section -->
+    <section class="list-section" aria-label="Transaction List">
+      <div class="list-header">
+        <h2>Transactions</h2>
+        <!-- Sort controls -->
+        <div class="sort-bar" role="group" aria-label="Sort transactions">
+          <span class="sort-label">Sort:</span>
+          <button type="button" class="btn-sort active" data-sort="date"     aria-pressed="true">
+            Date <span class="sort-arrow" aria-hidden="true">↓</span>
+          </button>
+          <button type="button" class="btn-sort" data-sort="amount"   aria-pressed="false">
+            Amount <span class="sort-arrow" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn-sort" data-sort="category" aria-pressed="false">
+            Category <span class="sort-arrow" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div id="transaction-list-container" class="transaction-list-container">
+        <ul id="transaction-list" class="transaction-list" aria-label="Recorded transactions"></ul>
+        <!-- Empty-state placeholder -->
+        <p id="empty-state" class="empty-state">No expenses recorded yet.</p>
+      </div>
+    </section>
+
+    <!-- Chart Section -->
+    <section class="chart-section" aria-label="Spending Distribution">
+      <h2>Spending by Category</h2>
+      <div class="chart-container">
+        <canvas id="spending-chart" aria-label="Pie chart of spending by category" role="img"></canvas>
+        <p id="chart-empty-state" class="chart-empty-state hidden">No data to display</p>
+        <p id="chart-unavailable" class="chart-unavailable hidden">Chart unavailable</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Application Logic -->
+  <script src="js/app.js" defer></script>
+
+</body>
+</html>

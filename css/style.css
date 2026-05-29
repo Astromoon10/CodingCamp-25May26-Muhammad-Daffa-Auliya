@@ -1,0 +1,629 @@
+/* ============================================================
+   Expense & Budget Visualizer — Stylesheet
+   Requirements: 2.2, 4.1, 7.1
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   CSS Custom Properties (Light mode defaults)
+   ------------------------------------------------------------ */
+:root {
+  --bg-page:        #f4f6f9;
+  --bg-card:        #ffffff;
+  --bg-input:       #f9fafb;
+  --bg-input-focus: #ffffff;
+  --bg-item-hover:  #f9fafb;
+  --color-text:     #1a1a2e;
+  --color-heading:  #374151;
+  --color-border:   #d1d5db;
+  --color-divider:  #f3f4f6;
+  --color-muted:    #9ca3af;
+  --color-list-border: #e5e7eb;
+  --shadow-card:    0 1px 4px rgba(0, 0, 0, 0.08);
+  --toggle-bg:      #e5e7eb;
+  --toggle-color:   #374151;
+  --toggle-hover:   #d1d5db;
+}
+
+/* Dark mode overrides applied via class on <html> */
+html.dark {
+  --bg-page:        #0f172a;
+  --bg-card:        #1e293b;
+  --bg-input:       #0f172a;
+  --bg-input-focus: #1e293b;
+  --bg-item-hover:  #263348;
+  --color-text:     #e2e8f0;
+  --color-heading:  #94a3b8;
+  --color-border:   #334155;
+  --color-divider:  #1e293b;
+  --color-muted:    #64748b;
+  --color-list-border: #334155;
+  --shadow-card:    0 1px 4px rgba(0, 0, 0, 0.4);
+  --toggle-bg:      #334155;
+  --toggle-color:   #e2e8f0;
+  --toggle-hover:   #475569;
+}
+
+/* ------------------------------------------------------------
+   Reset & Base
+   ------------------------------------------------------------ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--color-text);
+  line-height: 1.5;
+  min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ------------------------------------------------------------
+   Dark / Light Mode Toggle Bar
+   ------------------------------------------------------------ */
+.theme-toggle-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.6rem 1rem 0;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.btn-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  background-color: var(--toggle-bg);
+  color: var(--toggle-color);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-theme-toggle:hover {
+  background-color: var(--toggle-hover);
+}
+
+.theme-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* ------------------------------------------------------------
+   Banner (non-blocking error / warning)
+   Requirements: 6.2, 6.4, 6.6, 7.3
+   ------------------------------------------------------------ */
+.banner {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+  /* pointer-events remain active — banner does not block interaction */
+}
+
+.banner.hidden {
+  display: none;
+}
+
+.banner-error {
+  background-color: #fde8e8;
+  color: #b91c1c;
+  border-bottom: 2px solid #f87171;
+}
+
+.banner-warning {
+  background-color: #fef9c3;
+  color: #92400e;
+  border-bottom: 2px solid #fbbf24;
+}
+
+html.dark .banner-error {
+  background-color: #450a0a;
+  color: #fca5a5;
+  border-bottom-color: #b91c1c;
+}
+
+html.dark .banner-warning {
+  background-color: #422006;
+  color: #fde68a;
+  border-bottom-color: #d97706;
+}
+
+/* ------------------------------------------------------------
+   App Container
+   ------------------------------------------------------------ */
+.app-container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ------------------------------------------------------------
+   Section headings
+   ------------------------------------------------------------ */
+h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-heading);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ------------------------------------------------------------
+   Balance Section
+   Requirement: 4.1 — displayed prominently at the top
+   ------------------------------------------------------------ */
+.balance-section {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 1.75rem 2rem;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+}
+
+.balance-label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+  margin-bottom: 0.4rem;
+}
+
+.balance-amount {
+  font-size: 2.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* ------------------------------------------------------------
+   Input Form
+   Requirements: 1.1, 1.3, 1.4
+   ------------------------------------------------------------ */
+.form-section {
+  background: var(--bg-card);
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.input-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.form-field label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-heading);
+}
+
+.form-field input,
+.form-field select {
+  padding: 0.55rem 0.75rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background-color: var(--bg-input);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.25s ease, color 0.25s ease;
+  width: 100%;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  background-color: var(--bg-input-focus);
+}
+
+/* Inline field error — adjacent to the field, visible when .visible is added */
+.field-error {
+  font-size: 0.8rem;
+  color: #b91c1c;
+  min-height: 1rem; /* reserve space so layout doesn't jump */
+  display: block;
+}
+
+.btn-submit {
+  padding: 0.65rem 1.25rem;
+  background-color: #4f46e5;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  align-self: flex-start;
+}
+
+.btn-submit:hover {
+  background-color: #4338ca;
+}
+
+.btn-submit:active {
+  transform: scale(0.97);
+}
+
+/* ------------------------------------------------------------
+   Transaction List
+   Requirements: 2.1, 2.2, 2.4, 3.1
+   ------------------------------------------------------------ */
+.list-section {
+  background: var(--bg-card);
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+/* Header row: heading + sort bar side by side */
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.list-header h2 {
+  margin-bottom: 0; /* override default h2 bottom margin */
+}
+
+/* Sort bar */
+.sort-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.sort-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.btn-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.25rem 0.6rem;
+  background-color: var(--toggle-bg);
+  color: var(--color-heading);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-sort:hover {
+  background-color: var(--toggle-hover);
+}
+
+.btn-sort.active {
+  background-color: #4f46e5;
+  color: #ffffff;
+  border-color: #4f46e5;
+}
+
+.btn-sort.active:hover {
+  background-color: #4338ca;
+  border-color: #4338ca;
+}
+
+.sort-arrow {
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+/* Scrollable container — Requirement 2.2 */
+.transaction-list-container {
+  max-height: 320px;
+  overflow-y: auto;
+  /* Subtle inner shadow to hint scrollability */
+  border: 1px solid var(--color-list-border);
+  border-radius: 6px;
+}
+
+.transaction-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.transaction-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-divider);
+  transition: background-color 0.1s ease;
+}
+
+.transaction-item:last-child {
+  border-bottom: none;
+}
+
+.transaction-item:hover {
+  background-color: var(--bg-item-hover);
+}
+
+.transaction-name {
+  flex: 1;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text);
+  /* Prevent very long names from breaking layout */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transaction-amount {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #059669;
+  white-space: nowrap;
+  min-width: 5rem;
+  text-align: right;
+}
+
+html.dark .transaction-amount {
+  color: #34d399;
+}
+
+.transaction-category {
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background-color: #ede9fe;
+  color: #5b21b6;
+  white-space: nowrap;
+}
+
+html.dark .transaction-category {
+  background-color: #2e1065;
+  color: #c4b5fd;
+}
+
+.btn-delete {
+  padding: 0.3rem 0.65rem;
+  background-color: transparent;
+  color: var(--color-muted);
+  border: 1px solid var(--color-list-border);
+  border-radius: 5px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-delete:hover {
+  background-color: #fde8e8;
+  color: #b91c1c;
+  border-color: #f87171;
+}
+
+html.dark .btn-delete:hover {
+  background-color: #450a0a;
+  color: #fca5a5;
+  border-color: #b91c1c;
+}
+
+/* Empty-state placeholder — Requirement 2.4 */
+.empty-state {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------
+   Chart Section
+   Requirements: 5.1, 5.4, 5.5, 5.6, 5.7
+   ------------------------------------------------------------ */
+.chart-section {
+  background: var(--bg-card);
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.chart-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 220px;
+}
+
+#spending-chart {
+  max-width: 320px;
+  max-height: 320px;
+  width: 100%;
+}
+
+/* Chart empty-state and unavailable messages */
+.chart-empty-state,
+.chart-unavailable {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-style: italic;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------
+   Custom Category — add-category row & manage chips
+   ------------------------------------------------------------ */
+.add-category-row {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.new-category-input {
+  flex: 1;
+  padding: 0.4rem 0.65rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  background-color: var(--bg-input);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease,
+              background-color 0.25s ease, color 0.25s ease;
+}
+
+.new-category-input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  background-color: var(--bg-input-focus);
+}
+
+.btn-add-category {
+  padding: 0.4rem 0.75rem;
+  background-color: #4f46e5;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.btn-add-category:hover {
+  background-color: #4338ca;
+}
+
+/* Category chips shown below the select for custom categories */
+.category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+
+.category-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.18rem 0.5rem 0.18rem 0.6rem;
+  border-radius: 999px;
+  background-color: #ede9fe;
+  color: #5b21b6;
+  white-space: nowrap;
+}
+
+html.dark .category-chip {
+  background-color: #2e1065;
+  color: #c4b5fd;
+}
+
+.btn-chip-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.65;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-chip-delete:hover {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+/* ------------------------------------------------------------
+   Responsive layout
+   Requirement: 7.1 — no overlapping elements across browsers
+   ------------------------------------------------------------ */
+@media (min-width: 560px) {
+  .input-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  /* Category field and submit button span full width */
+  .form-field:nth-child(3),
+  .btn-submit {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 400px) {
+  .balance-amount {
+    font-size: 2rem;
+  }
+
+  .transaction-item {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .transaction-name {
+    width: 100%;
+    white-space: normal;
+  }
+}
